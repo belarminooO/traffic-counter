@@ -10,9 +10,9 @@
     <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/belarminooO/PIV_TP2/issues">Report Bug</a>
+    <a href="https://github.com/belarminooO/traffic-counter/issues">Report Bug</a>
     ·
-    <a href="https://github.com/belarminooO/PIV_TP2/issues">Request Feature</a>
+    <a href="https://github.com/belarminooO/traffic-counter/issues">Request Feature</a>
   </p>
 </div>
 
@@ -139,8 +139,8 @@ Speed is estimated from the movement in pixels, the frame rate of 25 fps and an 
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/belarminooO/PIV_TP2.git
-   cd PIV_TP2
+   git clone https://github.com/belarminooO/traffic-counter.git
+   cd traffic-counter
    ```
 2. Install the packages
    ```bash
@@ -169,7 +169,7 @@ Run all the cells of `TP2.ipynb`. The input video is included in the repository.
 
 Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
 
-Project Link: [https://github.com/belarminooO/PIV_TP2](https://github.com/belarminooO/PIV_TP2)
+Project Link: [https://github.com/belarminooO/traffic-counter](https://github.com/belarminooO/traffic-counter)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
