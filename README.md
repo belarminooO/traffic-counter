@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**Traffic Counter** watches a motorway through a fixed camera and answers three questions: how many vehicles passed, in which lane, and at what approximate speed.
+
+Instead of a neural network, it uses an idea that is easy to understand: if the camera does not move, everything that is different from the empty road is a vehicle. The program first discovers how the empty road looks, by calculating the median of many frames. Then it compares each new frame with that image, finds the moving regions in each lane and follows them from one frame to the next.
+
+The project was developed from scratch in **2025** for the *Image and Vision Processing (Processamento de Imagem e Visão)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Miguel Ferreira**.
+
 <div align="center">
-  <a href="preview/demo.mp4"><img src="preview/demo.gif" alt="Traffic counter demo" width="800"></a>
+  <a href="preview/demo.mp4"><img src="preview/demo.webp" alt="Traffic counter: detections on the left and motion mask on the right" width="800"></a>
   <br>
   <a href="preview/demo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-This repository contains **Traffic Counter**, an academic project developed from scratch in **2025** for the *Image and Vision Processing (Processamento de Imagem e Visão)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **Miguel Ferreira**.
-
-The primary goal of this project is to detect, follow and count vehicles with a fixed camera, using background subtraction and simple tracking instead of a neural network.
-
 > [!NOTE]
 > The notebook is written in Portuguese.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
 
 ### Built With
 
@@ -78,14 +76,16 @@ The primary goal of this project is to detect, follow and count vehicles with a 
 
 ### Features & Key Highlights
 
-**Automatic Background:** the median of about 40 frames removes the moving vehicles.
+**Automatic Background:** the median of about 40 frames removes the moving vehicles, so no photo of the empty road is needed.
+
+**Motion Mask:** the difference to the background, a threshold and morphological operations show only what is moving.
 
 **Lane Analysis:** three polygons separate the lanes, each with its own average speed.
 
-**Tracking:** detections in consecutive frames are linked by the distance between their centres.
+**Tracking:** detections in consecutive frames are linked by the distance between their centres, so each vehicle keeps its number and is counted once.
 
 <div align="center">
-  <img src="preview/counting.png" alt="Vehicle count and speeds at the end of the video" width="480">
+  <img src="preview/counting.png" alt="Vehicle count and speeds at the end of the video" width="640">
   <br>
   <em>Vehicle count and speeds at the end of the video</em>
 </div>
@@ -122,6 +122,8 @@ Speed is estimated from the movement in pixels, the frame rate of 25 fps and an 
 * **The median is a strong tool:** it recovers the empty road from a busy video.
 * **Regions reduce errors:** ignoring everything outside the lanes removes most false detections.
 * **Calibration is essential:** a single scale is not enough for reliable speeds in a perspective view.
+* **Tracking is matching:** counting is easy when each detection knows which vehicle it was in the previous frame.
+* **Know the limits:** a fixed background fails when the light changes or the camera moves.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
